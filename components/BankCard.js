@@ -23,22 +23,23 @@ export default function BankCard() {
   }
 
   return (
-    <div className="card pad top">
-      <h3>Bank Transfer Details</h3>
-      <p style={{ marginBottom: "1rem", color: "var(--muted)" }}>
-        Your donation goes directly to our registered bank account and qualifies for 80-G tax exemption.
+    <div className="bg-white border border-[#EEDFC8] border-t-[5px] border-t-gold rounded-2xl p-6 md:p-8 shadow-sm">
+      <h3 className="font-serif text-xl font-bold text-maroon mb-2">Bank Transfer Details</h3>
+      <p className="text-sm text-[#6E5D53] mb-5">
+        Your donation goes directly to our registered bank account and qualifies for 80-G tax
+        exemption.
       </p>
-      <dl>
+      <dl className="divide-y divide-[#EEDFC8]">
         {rows.map(([k, v]) => (
-          <div key={k}>
-            <dt>{k}</dt>
-            <dd>
+          <div key={k} className="py-3 flex items-center justify-between gap-4">
+            <dt className="text-sm text-[#6E5D53]">{k}</dt>
+            <dd className="font-semibold text-ink flex items-center gap-2.5 text-right break-all">
               <span>{v || "Coming soon"}</span>
               {v && (k === "Account Number" || k === "IFSC Code") && (
                 <button
                   type="button"
-                  className="copy-btn"
                   onClick={() => copyValue(k, v)}
+                  className="rounded-md bg-sand hover:bg-gold text-maroon border border-[#D9C6AA] px-2.5 py-0.5 text-xs font-semibold transition-colors cursor-pointer"
                 >
                   {copiedKey === k ? "Copied!" : "Copy"}
                 </button>
