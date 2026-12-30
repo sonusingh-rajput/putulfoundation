@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build"
+    "build": "next build --webpack"
   },
   "dependencies": {
     "@fontsource/libre-caslon-text": "^6.0.1",
