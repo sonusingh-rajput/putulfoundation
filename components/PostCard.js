@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { categoryOf, formatDate } from "@/lib";
+import ShareButtons from "@/components/ShareButtons";
 
 export function Cover({ post, tall = false }) {
   return post.image ? (
-    <div className={`overflow-hidden bg-sand ${tall ? "h-full min-h-[280px]" : "h-52"}`}>
+    <div className={`overflow-hidden bg-slate-100 ${tall ? "h-full min-h-[280px]" : "h-52"}`}>
       <img
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         src={post.image}
@@ -12,12 +13,12 @@ export function Cover({ post, tall = false }) {
     </div>
   ) : (
     <div
-      className={`grid place-items-center bg-gradient-to-br from-maroon to-crimson ${
+      className={`grid place-items-center bg-gradient-to-br from-[#5E160D] to-[#C4161C] ${
         tall ? "h-full min-h-[280px]" : "h-52"
       }`}
       aria-hidden="true"
     >
-      <span className="w-8 h-8 rounded-tr-full rounded-br-full rounded-bl-full rotate-45 bg-gradient-to-br from-white via-gold to-ember shadow-[0_0_24px_rgba(255,190,60,0.5)]" />
+      <span className="w-8 h-8 rounded-full bg-[#C4161C] shadow-lg" />
     </div>
   );
 }
@@ -26,24 +27,27 @@ export default function PostCard({ post }) {
   return (
     <Link
       href={`/events/${post.slug}/`}
-      className="group flex flex-col bg-white border border-[#EEDFC8] rounded-2xl overflow-hidden shadow-sm hover:shadow-[0_16px_36px_rgba(94,22,13,0.12)] transition-all duration-300 hover:-translate-y-1"
+      className="group flex flex-col bg-white border border-slate-200/80 border-b-[5px] border-b-[#C4161C] rounded-[20px] overflow-hidden shadow-[0_10px_28px_rgba(11,37,69,0.06)] hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
     >
       <Cover post={post} />
       <div className="p-5 flex-1 flex flex-col">
-        <span className="inline-block self-start bg-sand text-crimson font-semibold text-xs rounded-full px-3 py-1 mb-2.5">
+        <span className="inline-block self-start bg-[#FFEDD5] text-[#C4161C] font-bold text-xs rounded-full px-3 py-1 mb-2.5">
           {categoryOf(post.category)?.name}
         </span>
-        <h3 className="font-serif text-lg font-bold text-maroon group-hover:text-crimson transition-colors line-clamp-2 mb-2">
+        <h3 className="text-lg font-bold text-[#5E160D] group-hover:text-[#C4161C] transition-colors line-clamp-2 mb-2">
           {post.title}
         </h3>
-        <p className="text-sm text-[#6E5D53] line-clamp-3 mb-4 flex-1">{post.excerpt}</p>
-        <div className="pt-3 border-t border-[#F4E9D8] flex items-center justify-between text-xs text-[#75645A]">
-          <span>
+        <p className="text-sm text-slate-600 line-clamp-3 mb-4 flex-1">{post.excerpt}</p>
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
+          <span className="truncate">
             {formatDate(post.date)} · {post.place}
           </span>
-          <span className="font-semibold text-crimson group-hover:translate-x-1 transition-transform">
-            Read →
-          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <ShareButtons title={post.title} slug={post.slug} compact />
+            <span className="font-bold text-[#C4161C] group-hover:translate-x-1 transition-transform">
+              Read →
+            </span>
+          </div>
         </div>
       </div>
     </Link>

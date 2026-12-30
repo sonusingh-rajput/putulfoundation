@@ -14,35 +14,17 @@
 
 @layer base {
   html {
+    font-size: 18px;
     scroll-behavior: smooth;
   }
-
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-ivory);
-    color: var(--color-ink);
+    background-color: #FFF9F0;
+    color: #1C1410;
     -webkit-font-smoothing: antialiased;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
+  h1, h2, h3, h4 {
     font-family: var(--font-serif);
-    color: var(--color-maroon);
+    color: #5E160D;
   }
-}
-
-@keyframes kenburns {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-
-  100% {
-    transform: scale(1.08) translate3d(-1%, -1%, 0);
-  }
-}
-
-.animate-kenburns {
-  animation: kenburns 14s ease-out infinite alternate;
 }

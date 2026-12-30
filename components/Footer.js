@@ -71,7 +71,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15 py-4 text-center text-sm text-sand/80">
-        © {new Date().getFullYear()} {site.name} · {site.tagline}
+        © 2026 {site.name} · {site.tagline}
       </div>
     </footer>
   );
