@@ -194,9 +194,9 @@ export default function HomeInteractive({ recentEvents }) {
 
         <div className="relative z-10 max-w-6xl mx-auto px-5 py-20 md:py-28 w-full">
           <div className="max-w-2xl">
-            <span className="inline-block rounded-full bg-gold/20 border border-gold/40 text-gold px-4 py-1 text-xs md:text-sm font-bold uppercase tracking-widest mb-5">
+            {/* <span className="inline-block rounded-full bg-gold/20 border border-gold/40 text-gold px-4 py-1 text-xs md:text-sm font-bold uppercase tracking-widest mb-5">
               {site.tagline} · 12A &amp; 80-G Registered Trust
-            </span>
+            </span> */}
             <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-[1.12] mb-5">
               Give your share
               <span className="block text-gold mt-1">to show you care!</span>
