@@ -295,9 +295,9 @@ export default function HomeInteractive({ recentEvents }) {
           <div className="max-w-6xl mx-auto px-5">
             <Reveal>
               <SectionHeading
-                eyebrow="Latest Update"
-                darkText="This"
-                highlightText="Week"
+                eyebrow="Putul Foundation"
+                darkText="Latest"
+                highlightText="Update"
               />
               <Link
                 href={`/events/${latest.slug}/`}
@@ -329,7 +329,8 @@ export default function HomeInteractive({ recentEvents }) {
             </Reveal>
           </div>
         </section>
-      )}
+      )
+      }
 
       {/* 5. Focus Areas: What We Do (Matching Mockup 3) */}
       <section className="py-16 md:py-20">
@@ -400,34 +401,36 @@ export default function HomeInteractive({ recentEvents }) {
       </section>
 
       {/* 6. Recent Events */}
-      {rest.length > 0 && (
-        <section className="bg-white py-16 md:py-20 border-y border-slate-200/70">
-          <div className="max-w-6xl mx-auto px-5">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Community Initiatives"
-                darkText="Recent"
-                highlightText="Events"
-              />
-            </Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {rest.slice(0, 6).map((p, idx) => (
-                <Reveal key={p.slug} delay={idx * 60}>
-                  <PostCard post={p} />
-                </Reveal>
-              ))}
+      {
+        rest.length > 0 && (
+          <section className="bg-white py-16 md:py-20 border-y border-slate-200/70">
+            <div className="max-w-6xl mx-auto px-5">
+              <Reveal>
+                <SectionHeading
+                  eyebrow="Community Initiatives"
+                  darkText="Recent"
+                  highlightText="Events"
+                />
+              </Reveal>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {rest.slice(0, 6).map((p, idx) => (
+                  <Reveal key={p.slug} delay={idx * 60}>
+                    <PostCard post={p} />
+                  </Reveal>
+                ))}
+              </div>
+              <div className="text-center mt-10">
+                <Link
+                  href="/events/"
+                  className="inline-flex items-center rounded-full bg-[#5E160D] hover:bg-[#C4161C] text-white font-bold px-7 py-2.5 text-sm transition-colors shadow-sm"
+                >
+                  View All Events →
+                </Link>
+              </div>
             </div>
-            <div className="text-center mt-10">
-              <Link
-                href="/events/"
-                className="inline-flex items-center rounded-full bg-[#5E160D] hover:bg-[#C4161C] text-white font-bold px-7 py-2.5 text-sm transition-colors shadow-sm"
-              >
-                View All Events →
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )
+      }
 
       {/* 7. Flagship Event: Our Flagship Tournament */}
       <section className="max-w-6xl mx-auto px-5 py-16 md:py-20">
@@ -734,6 +737,6 @@ export default function HomeInteractive({ recentEvents }) {
           </div>
         </Reveal>
       </section>
-    </div>
+    </div >
   );
 }
